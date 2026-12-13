@@ -1,1 +1,1 @@
-{"description":"Uniamoci — gruppi d'acquisto: più siamo, meno paghiamo. Piattaforma che mette in comunicazione fornitori e acquirenti.","engines":{"node":">=18"},"main":"server.js","name":"uniamoci","scripts":{"start":"node server.js"},"version":"1.0.0"}
+{"description":"Uniamoci — gruppi d'acquisto: più siamo, meno paghiamo. Piattaforma che mette in comunicazione fornitori e acquirenti.","engines":{"node":">=18"},"main":"server.js","name":"uniamoci","scripts":{"start":"node server.js"},"version":"2.0.0"}

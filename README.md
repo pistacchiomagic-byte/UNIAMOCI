@@ -1,31 +1,55 @@
-# Uniamoci — versione per Render
+# Uniamoci 2.0 — versione per Render
 
 Gruppi d'acquisto: più consumatori si uniscono per un prodotto, più il prezzo scende.
 La piattaforma mette in comunicazione **fornitori e acquirenti**.
 Pistacchio è solo il **proprietario della piattaforma**: non vende prodotti e
-guadagna solo una percentuale su acquisto e vendita.
+guadagna solo una commissione sulle vendite concluse.
+
+## Novità della 2.0
+
+- **Catalogo tipo Amazon**: prodotti visibili con ricerca, categorie e filtri
+  "Prodotti dei fornitori" / "Richieste dei consumatori". Dalla scheda prodotto
+  ci si unisce direttamente al gruppo d'acquisto. I consumatori possono
+  proporre/cercare un prodotto e i fornitori competono con le loro offerte.
+- **Scaglioni 1/10/50/100/500 con simulatore**: esempio 1 persona 100 €,
+  10 persone 85 €, 50 persone 70 €, 100 persone 55 €, 500 persone 40 €.
+  Restano possibili anche scaglioni personalizzati. Lo scaglione "1 persona"
+  è il prezzo di partenza e non chiude il gruppo: il gruppo si chiude al
+  primo scaglione di sconto raggiunto (es. 10 persone), alla scadenza, o
+  quando chi l'ha creato lo chiude a mano.
+- **Commissione totale 5% sulle vendite concluse**, divisa di base
+  2% a carico dell'acquirente + 3% a carico del fornitore. Il proprietario
+  può cambiare solo la divisione dal cruscotto (la somma deve restare 5%).
+  Esempio: prezzo base 90 € → acquirente paga 91,80 €, fornitore riceve
+  87,30 €, proprietario 4,50 € a ordine. Con prezzo base 100 € a 1 persona:
+  acquirente 102 €, fornitore 97 €, proprietario 5 €.
+- **Consegne effettuate dai fornitori**: nell'offerta il fornitore indica
+  consegna a casa, ritiro in negozio o entrambi, con costo, tempi e punto
+  di ritiro. L'acquirente sceglie dall'ordine e l'app calcola il totale.
+  Stati: spedito / pronto per il ritiro / consegnato / ritirato, con
+  conferma di consegna da entrambe le parti.
+- **Reclami**: l'acquirente apre un reclamo dall'ordine (motivo e
+  descrizione), il fornitore risponde, l'acquirente conferma la soluzione
+  e il reclamo diventa "risolto". Il proprietario supervisiona tutti i
+  reclami dal cruscotto.
 
 ## Come funziona
 
 - Il **consumatore** crea un gruppo per qualsiasi prodotto (nome, categoria, città,
-  budget, scadenza). Altri si uniscono e il contatore sale.
-- Il **fornitore** vede i gruppi e fa offerte a scaglioni: prezzi per 50, 100 e
-  200 persone di base, modificabili.
+  budget, scadenza) o propone un prodotto dal catalogo. Altri si uniscono e il contatore sale.
+- Il **fornitore** inserisce prodotti nel catalogo con prezzo base e scaglioni,
+  oppure vede le richieste e fa offerte a scaglioni, indicando la consegna.
 - Quando si raggiunge uno scaglione o scade il gruppo, l'acquisto si conclude
   **automaticamente** con la migliore offerta: ordini creati e notifiche inviate.
 - Ogni gruppo ha una **community** con messaggi. Acquirente e fornitore hanno anche
   una **chat diretta**; i contatti si vedono solo tra le parti, dopo la conclusione.
-- **Percentuali di default: 2% sull'acquisto** (la paga l'acquirente)
-  e **3% sulla vendita** (la paga il fornitore).
-  Esempio: prezzo base 90 € → acquirente paga 91,80 €, fornitore riceve 87,30 €,
-  proprietario 4,50 € a ordine. Le percentuali si cambiano dal cruscotto Proprietario.
 - Accesso con **nome + codice personale** scelto da ciascuno, senza password complicate.
   Il cruscotto Proprietario è protetto da nome + codice personale del proprietario
   (il primo accesso come proprietario registra quel nome e quel codice: ricordali bene).
 - ⚠️ **Pagamento vero con carta NON collegato.** Acquirente e fornitore concordano
   il pagamento in chat e segnano lo stato dell'ordine (in attesa di pagamento,
-  pagato, spedito, consegnato). Per incassare con carta servirà collegare un
-  sistema come Stripe.
+  pagato, spedito / pronto per il ritiro, consegnato / ritirato). Per incassare
+  con carta servirà collegare un sistema come Stripe.
 
 ## Dati
 
@@ -64,6 +88,6 @@ Poi apri http://localhost:3000
 - `public/index.html` — pagina dell'app.
 - `public/app.js` — logica dell'app nel browser.
 - `public/style.css` — stile semplice, pensato per il telefono.
-- `package.json` — avvio con `npm start`.
+- `package.json` — avvio con `npm start`, versione 2.0.0.
 - `render.yaml` — configurazione per Render.
-- `data/data.json` — creato al primo avvio; qui ci sono gruppi, ordini e utenti.
+- `data/data.json` — creato al primo avvio; qui ci sono gruppi, ordini, reclami e utenti.
