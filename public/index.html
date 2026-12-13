@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uniamoci — Compriamo insieme, paghiamo meno</title>
+<title>Uniamoci 2.0 — Compriamo insieme, paghiamo meno</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,32 +28,58 @@
     </label>
     <button id="loginBtn">Entra</button>
     <p id="loginMsg" class="msg"></p>
-    <p class="hint">Il proprietario è solo il gestore della piattaforma: non vende prodotti e guadagna solo le percentuali sugli acquisti e sulle vendite.</p>
+    <p class="hint">Il proprietario è solo il gestore della piattaforma: non vende prodotti e guadagna solo la commissione del 5% sulle vendite concluse (2% acquirente + 3% fornitore).</p>
   </section>
 
   <section id="app" hidden>
     <nav class="tabs">
-      <button data-tab="groups" class="active">Bacheca</button>
-      <button data-tab="create">Crea gruppo</button>
-      <button data-tab="orders">I miei ordini</button>
+      <button data-tab="catalog" class="active">Catalogo</button>
+      <button data-tab="groups">Bacheca</button>
+      <button data-tab="create">Crea / Proponi</button>
+      <button data-tab="orders">Ordini e reclami</button>
       <button data-tab="owner">Proprietario</button>
     </nav>
 
     <div id="notice" class="notice">
       ⚠️ <strong>Pagamento vero non ancora collegato.</strong>
-      Acquirente e fornitore concordano il pagamento in chat e poi segnano qui lo stato dell'ordine (pagato, spedito, consegnato).
-      Per incassare con carta servirà collegare un sistema come Stripe.
+      Acquirente e fornitore concordano il pagamento in chat e poi segnano qui lo stato dell'ordine (pagato, spedito / pronto per il ritiro, consegnato / ritirato).
+      Per incassare con carta servirà collegare un sistema come Stripe. Le consegne sono effettuate dai fornitori.
     </div>
 
-    <section id="tab-groups" class="tab">
+    <section id="tab-catalog" class="tab">
+      <div class="card">
+        <h2>Catalogo prodotti</h2>
+        <p class="meta">Come su Amazon: cerca il prodotto che vuoi, guarda il prezzo che scende con gli scaglioni e unisciti direttamente al gruppo d'acquisto.</p>
+        <div class="filters">
+          <input id="search" placeholder="Cerca un prodotto…">
+          <select id="filterCat">
+            <option value="">Tutte le categorie</option>
+            <option>Elettrodomestici</option><option>Elettronica</option><option>Casa e giardino</option>
+            <option>Sport</option><option>Moda</option><option>Bambini</option><option>Altro</option>
+          </select>
+          <select id="filterType">
+            <option value="">Tutti i prodotti</option>
+            <option value="fornitore">Prodotti dei fornitori</option>
+            <option value="richiesta">Richieste dei consumatori</option>
+          </select>
+          <button id="refreshBtn">Aggiorna</button>
+        </div>
+        <div id="catalogList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Simulatore di prezzo</h2>
+        <p class="meta">Scaglioni esempio: 1 persona 100 €, 10 persone 85 €, 50 persone 70 €, 100 persone 55 €, 500 persone 40 €.</p>
+        <label>Prezzo base a 1 persona (€) <input id="simBase" type="number" min="1" step="0.01" value="100"></label>
+        <button id="simBtn">Calcola scaglioni</button>
+        <div id="simResult"></div>
+      </div>
+    </section>
+
+    <section id="tab-groups" class="tab" hidden>
       <div class="filters">
-        <input id="search" placeholder="Cerca un prodotto…">
-        <select id="filterCat">
-          <option value="">Tutte le categorie</option>
-          <option>Elettrodomestici</option><option>Elettronica</option><option>Casa e giardino</option>
-          <option>Sport</option><option>Moda</option><option>Bambini</option><option>Altro</option>
-        </select>
-        <button id="refreshBtn">Aggiorna</button>
+        <input id="searchGroups" placeholder="Cerca un gruppo…">
+        <button id="refreshGroupsBtn">Aggiorna</button>
       </div>
       <div id="groupsList"></div>
       <div id="groupDetail"></div>
@@ -61,7 +87,8 @@
 
     <section id="tab-create" class="tab" hidden>
       <div class="card">
-        <h2>Crea un gruppo d'acquisto</h2>
+        <h2 id="createTitle">Crea un gruppo d'acquisto</h2>
+        <p class="meta" id="createHint">Consumatore: proponi o cerca un prodotto — i fornitori poi competono con le loro offerte. Fornitore: inserisci un prodotto nel catalogo con prezzo base e scaglioni.</p>
         <label>Prodotto <input id="gProduct" placeholder="Es. Lavatrice, bicicletta elettrica…"></label>
         <label>Categoria
           <select id="gCategory">
@@ -70,17 +97,37 @@
           </select>
         </label>
         <label>Città <input id="gCity" placeholder="Es. Roma"></label>
+        <label>Prezzo base a 1 persona (€) <input id="gBasePrice" type="number" min="1" step="0.01" placeholder="Es. 100"></label>
+        <p class="meta">Con il prezzo base gli scaglioni esempio sono automatici: 10 persone −15%, 50 persone −30%, 100 persone −45%, 500 persone −60%. Puoi anche scrivere scaglioni personalizzati qui sotto.</p>
+        <label>Scaglione personalizzato 1: persone <input id="cMin1" type="number" min="2" placeholder="Es. 20"> prezzo (€) <input id="cPrice1" type="number" min="1" step="0.01" placeholder="Es. 80"></label>
+        <label>Scaglione personalizzato 2: persone <input id="cMin2" type="number" min="2" placeholder="Es. 200"> prezzo (€) <input id="cPrice2" type="number" min="1" step="0.01" placeholder="Es. 50"></label>
+        <div id="supplierFields" hidden>
+          <h3>Consegna (fornitore)</h3>
+          <label>Modalità
+            <select id="dMode">
+              <option value="entrambi">Consegna a casa e ritiro in negozio</option>
+              <option value="consegna">Solo consegna a casa</option>
+              <option value="ritiro">Solo ritiro in negozio</option>
+            </select>
+          </label>
+          <label>Costo consegna a casa (€) <input id="dCost" type="number" min="0" step="0.01" value="0"></label>
+          <label>Tempi di consegna <input id="dDays" placeholder="Es. 3-5 giorni lavorativi"></label>
+          <label>Punto di ritiro <input id="dPickup" placeholder="Es. Via Roma 10, Roma"></label>
+        </div>
         <label>Budget massimo (€) <input id="gBudget" type="number" min="1" placeholder="Es. 600"></label>
         <label>Scadenza <input id="gDeadline" type="date"></label>
         <label>Descrizione <textarea id="gDesc" placeholder="Modello, caratteristiche, cosa cerchi…"></textarea></label>
-        <button id="createGroupBtn">Crea gruppo</button>
+        <button id="createGroupBtn">Crea gruppo / Inserisci prodotto</button>
         <p id="createMsg" class="msg"></p>
       </div>
     </section>
 
     <section id="tab-orders" class="tab" hidden>
       <h2>I miei ordini</h2>
+      <p class="meta">Le consegne sono effettuate dai fornitori. Scegli consegna a casa o ritiro in negozio, poi conferma la consegna insieme al fornitore.</p>
       <div id="ordersList"></div>
+      <h2>Reclami</h2>
+      <div id="complaintsList"></div>
       <h2>Notifiche</h2>
       <div id="notifList"></div>
     </section>
@@ -92,7 +139,7 @@
 </main>
 
 <footer>
-  <p>Uniamoci — la piattaforma mette in comunicazione fornitori e acquirenti. Il proprietario non vende: riceve solo una percentuale su acquisto e vendita.</p>
+  <p>Uniamoci — la piattaforma mette in comunicazione fornitori e acquirenti. Il proprietario non vende: riceve solo la commissione sulle vendite concluse.</p>
   <p id="feeLine"></p>
 </footer>
 <script src="app.js"></script>
