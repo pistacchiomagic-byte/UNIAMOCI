@@ -1,0 +1,12 @@
+# Render Blueprint: crea un Web Service gratuito per Uniamoci.
+# Su render.com: New → Blueprint → collega il repository GitHub.
+services:
+  - type: web
+    name: uniamoci
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
