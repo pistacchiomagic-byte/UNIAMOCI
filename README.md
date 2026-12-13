@@ -61,6 +61,26 @@ Attenzione: sul piano gratuito di Render il disco non è garantito persistente
 tra un riavvio e l'altro. Fai un backup regolare dal cruscotto. Se i dati
 devono essere garantiti, serve un disco persistente o un database esterno.
 
+## Reset (solo proprietario)
+
+In fondo al cruscotto Proprietario c'è il pulsante **Resetta**, visibile e
+utilizzabile solo dal proprietario sbloccato (nome + codice personale).
+Toccandolo si sceglie cosa azzerare, poi bisogna spuntare la conferma che
+la cancellazione è definitiva e premere "Conferma reset" (c'è "Annulla"
+per tornare indietro). Un non-proprietario non può resettare nulla
+(il server rifiuta con 403 e non cancella niente).
+
+- **Resetta i dati**: cancella gruppi, prodotti del catalogo, offerte,
+  ordini, reclami, messaggi, chat, notifiche e account di
+  consumatori/fornitori. Tiene il proprietario registrato e le percentuali
+  impostate.
+- **Resetta tutto**: cancella anche il proprietario e le impostazioni.
+  Le percentuali tornano a 2% acquisto + 3% vendita e dopo l'app chiede
+  di registrarsi di nuovo come proprietario.
+
+Endpoint: `POST /api/owner/reset` con `{ ownerId, mode: "dati" | "tutto",
+confirm: true }`. Prima di resettare, scarica il backup dal cruscotto.
+
 ## Avvio in locale
 
 ```bash

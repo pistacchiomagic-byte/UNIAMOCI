@@ -6,6 +6,10 @@
 // Novità 2.0: catalogo tipo Amazon, scaglioni 1/10/50/100/500 con
 // simulatore, commissione totale 5% (2% acquirente + 3% fornitore),
 // consegne a casa / ritiro in negozio organizzate dall'app, reclami.
+// Novità 2.1: pulsante Resetta in fondo al cruscotto Proprietario
+// (solo proprietario, con conferma definitiva): "Resetta i dati"
+// tiene proprietario e percentuali, "Resetta tutto" azzera anche
+// proprietario e impostazioni (percentuali a 2% + 3%).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -600,6 +604,35 @@ const server = http.createServer(async (req, res) => {
       db.settings.commissionSell = sell;
       saveData();
       return sendJson(res, 200, { commissionBuy: buy, commissionSell: sell, totalCommission: TOTAL_COMMISSION });
+    }
+
+    // --- reset (solo proprietario, con conferma definitiva) ---
+    // mode 'dati': cancella gruppi/prodotti, offerte, ordini, reclami,
+    // messaggi, chat, notifiche e account di consumatori/fornitori;
+    // tiene il proprietario registrato e le percentuali impostate.
+    // mode 'tutto': cancella anche proprietario e impostazioni;
+    // le percentuali tornano a 2% acquisto + 3% vendita e l'app
+    // chiede di registrarsi di nuovo come proprietario.
+    if (p === '/api/owner/reset' && req.method === 'POST') {
+      const owner = db.users.find((u) => u.id === body.ownerId && u.role === 'proprietario');
+      if (!owner) return sendJson(res, 403, { error: 'Accesso riservato al proprietario.' });
+      if (body.confirm !== true) return sendJson(res, 400, { error: 'Per resettare devi spuntare la conferma che la cancellazione è definitiva.' });
+      if (body.mode !== 'dati' && body.mode !== 'tutto') return sendJson(res, 400, { error: 'Scegli cosa resettare: i dati oppure tutto.' });
+      if (body.mode === 'tutto') {
+        db = defaultData();
+        saveData();
+        return sendJson(res, 200, { reset: 'tutto', message: 'Tutto resettato: proprietario e impostazioni azzerati.' });
+      }
+      const ownerUser = db.users.find((u) => u.role === 'proprietario');
+      db.groups = [];
+      db.orders = [];
+      db.complaints = [];
+      db.notifications = [];
+      db.groupMessages = [];
+      db.directMessages = [];
+      db.users = ownerUser ? [ownerUser] : [];
+      saveData();
+      return sendJson(res, 200, { reset: 'dati', message: 'Dati resettati: gruppi, prodotti, ordini, reclami, messaggi e account cancellati. Proprietario e percentuali invariati.' });
     }
 
     // --- backup: esporta tutti i dati (solo proprietario) ---
