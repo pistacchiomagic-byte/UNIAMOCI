@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniamoci — Compriamo insieme, paghiamo meno</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🤝 Uniamoci</h1>
+  <p>Più siamo, meno paghiamo. Gruppi d'acquisto per qualsiasi prodotto.</p>
+  <div id="userBar" class="userbar"></div>
+</header>
+
+<main>
+  <section id="loginBox" class="card">
+    <h2>Accedi</h2>
+    <p>Nome e codice personale scelto da te. Niente password complicate.</p>
+    <label>Nome <input id="loginName" placeholder="Es. Mario Rossi"></label>
+    <label>Codice personale <input id="loginCode" type="password" placeholder="Scegli un codice, ricordalo"></label>
+    <label>Sei
+      <select id="loginRole">
+        <option value="consumatore">Consumatore — voglio comprare</option>
+        <option value="fornitore">Fornitore — voglio fare offerte</option>
+        <option value="proprietario">Proprietario della piattaforma</option>
+      </select>
+    </label>
+    <button id="loginBtn">Entra</button>
+    <p id="loginMsg" class="msg"></p>
+    <p class="hint">Il proprietario è solo il gestore della piattaforma: non vende prodotti e guadagna solo le percentuali sugli acquisti e sulle vendite.</p>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="tabs">
+      <button data-tab="groups" class="active">Bacheca</button>
+      <button data-tab="create">Crea gruppo</button>
+      <button data-tab="orders">I miei ordini</button>
+      <button data-tab="owner">Proprietario</button>
+    </nav>
+
+    <div id="notice" class="notice">
+      ⚠️ <strong>Pagamento vero non ancora collegato.</strong>
+      Acquirente e fornitore concordano il pagamento in chat e poi segnano qui lo stato dell'ordine (pagato, spedito, consegnato).
+      Per incassare con carta servirà collegare un sistema come Stripe.
+    </div>
+
+    <section id="tab-groups" class="tab">
+      <div class="filters">
+        <input id="search" placeholder="Cerca un prodotto…">
+        <select id="filterCat">
+          <option value="">Tutte le categorie</option>
+          <option>Elettrodomestici</option><option>Elettronica</option><option>Casa e giardino</option>
+          <option>Sport</option><option>Moda</option><option>Bambini</option><option>Altro</option>
+        </select>
+        <button id="refreshBtn">Aggiorna</button>
+      </div>
+      <div id="groupsList"></div>
+      <div id="groupDetail"></div>
+    </section>
+
+    <section id="tab-create" class="tab" hidden>
+      <div class="card">
+        <h2>Crea un gruppo d'acquisto</h2>
+        <label>Prodotto <input id="gProduct" placeholder="Es. Lavatrice, bicicletta elettrica…"></label>
+        <label>Categoria
+          <select id="gCategory">
+            <option>Elettrodomestici</option><option>Elettronica</option><option>Casa e giardino</option>
+            <option>Sport</option><option>Moda</option><option>Bambini</option><option>Altro</option>
+          </select>
+        </label>
+        <label>Città <input id="gCity" placeholder="Es. Roma"></label>
+        <label>Budget massimo (€) <input id="gBudget" type="number" min="1" placeholder="Es. 600"></label>
+        <label>Scadenza <input id="gDeadline" type="date"></label>
+        <label>Descrizione <textarea id="gDesc" placeholder="Modello, caratteristiche, cosa cerchi…"></textarea></label>
+        <button id="createGroupBtn">Crea gruppo</button>
+        <p id="createMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="tab" hidden>
+      <h2>I miei ordini</h2>
+      <div id="ordersList"></div>
+      <h2>Notifiche</h2>
+      <div id="notifList"></div>
+    </section>
+
+    <section id="tab-owner" class="tab" hidden>
+      <div id="ownerBox"></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <p>Uniamoci — la piattaforma mette in comunicazione fornitori e acquirenti. Il proprietario non vende: riceve solo una percentuale su acquisto e vendita.</p>
+  <p id="feeLine"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
