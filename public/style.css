@@ -9,6 +9,10 @@ label { display: block; margin: 10px 0; font-weight: 600; font-size: 14px; }
 input, select, textarea { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #cbd5dd; border-radius: 8px; font-size: 16px; background: #fff; }
 button { background: #0b6e4f; color: #fff; border: 0; border-radius: 8px; padding: 11px 16px; font-size: 16px; cursor: pointer; margin: 4px 4px 4px 0; }
 button.secondary { background: #e8eef2; color: #1c2733; }
+button.danger { background: #b91c1c; color: #fff; }
+#resetPanel { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 12px; margin-top: 10px; }
+#resetPanel label { font-weight: 400; }
+#resetPanel label input { margin-right: 6px; }
 button:disabled { opacity: .5; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
 .tabs button { flex: 1; background: #dfe7ec; color: #1c2733; }

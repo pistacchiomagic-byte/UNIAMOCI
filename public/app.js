@@ -348,6 +348,17 @@ async function loadOwner() {
       <h3>Registro ordini</h3>
       ${s.orders.map((o) => `<div class="tier"><span>${esc(o.product)} — ${esc(o.buyerName)} → ${esc(o.supplierName)} (${o.status})</span><span>tu: ${eur(o.ownerAmount)}</span></div>`).join('') || '<p>Nessun ordine.</p>'}
       <p><a href="/api/owner/backup?ownerId=${user.id}" target="_blank">Scarica backup dei dati (JSON)</a></p>
+      <h3>Resetta l'app</h3>
+      <p class="meta">Solo tu, proprietario, puoi resettare. Prima scarica il backup se vuoi tenere i dati.</p>
+      <button class="danger" onclick="showResetPanel()">Resetta</button>
+      <div id="resetPanel" hidden>
+        <label><input type="radio" name="resetMode" value="dati" checked style="width:auto"> <strong>Resetta i dati</strong> — cancella gruppi, prodotti del catalogo, offerte, ordini, reclami, messaggi, chat, notifiche e account di consumatori/fornitori. Tieni il proprietario registrato e le percentuali impostate.</label>
+        <label><input type="radio" name="resetMode" value="tutto" style="width:auto"> <strong>Resetta tutto</strong> — cancella anche il proprietario e le impostazioni. Le percentuali tornano a 2% acquisto + 3% vendita e dopo dovrai registrarti di nuovo come proprietario.</label>
+        <label><input type="checkbox" id="resetConfirm" style="width:auto"> Ho capito: la cancellazione è definitiva e non si può annullare.</label>
+        <button class="danger" onclick="doReset()">Conferma reset</button>
+        <button class="secondary" onclick="hideResetPanel()">Annulla</button>
+        <p id="resetMsg" class="msg"></p>
+      </div>
     </div>`;
   } catch (e) { box.innerHTML = `<div class="card"><p>${esc(e.message)}</p></div>`; }
 }
@@ -356,6 +367,24 @@ async function saveFees() {
     await api('/api/owner/settings', 'POST', { ownerId: user.id, commissionBuy: Number($('feeBuy').value), commissionSell: Number($('feeSell').value) });
     alert('Divisione salvata: il totale resta 5%.'); loadSettings(); loadOwner();
   } catch (e) { alert(e.message); }
+}
+function showResetPanel() { $('resetPanel').hidden = false; }
+function hideResetPanel() { $('resetPanel').hidden = true; const c = $('resetConfirm'); if (c) c.checked = false; }
+async function doReset() {
+  const confirmBox = $('resetConfirm');
+  if (!confirmBox || !confirmBox.checked) { $('resetMsg').textContent = 'Spunta la conferma: la cancellazione è definitiva.'; return; }
+  const mode = (document.querySelector('input[name="resetMode"]:checked') || {}).value || 'dati';
+  try {
+    const data = await api('/api/owner/reset', 'POST', { ownerId: user.id, mode, confirm: true });
+    if (mode === 'tutto') {
+      alert(data.message + ' Ora registrati di nuovo come proprietario.');
+      logout();
+      return;
+    }
+    alert(data.message);
+    hideResetPanel();
+    loadSettings(); loadCatalog(); loadGroups(); loadOrders(); loadComplaints(); loadNotifs(); loadOwner();
+  } catch (e) { $('resetMsg').textContent = e.message; }
 }
 
 // ---------- Avvio ----------
